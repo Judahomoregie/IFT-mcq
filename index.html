@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMP ARCH // Revision Set</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <header class="title-block">
+    <div class="title-block__main">
+      <p class="eyebrow">SCHEMATIC REF. CAO-100</p>
+      <h1>COMPUTER ORGANIZATION<br>&amp; ARCHITECTURE — REVISION SET</h1>
+      <p class="sub">50 random questions each visit, pulled from a bank of 100 · click an option to check it</p>
+    </div>
+    <div class="title-block__stamp">
+      <div class="stamp-row"><span>SET SIZE</span><strong id="stat-total">50</strong></div>
+      <div class="stamp-row"><span>ANSWERED</span><strong id="stat-answered">0</strong></div>
+      <div class="stamp-row"><span>CORRECT</span><strong id="stat-correct">0</strong></div>
+      <div class="stamp-row"><span>SCORE</span><strong id="stat-score">0%</strong></div>
+      <button id="reset-btn" class="btn-ghost" type="button">RESET PROGRESS</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="control">
+        <label for="search">SEARCH</label>
+        <input id="search" type="text" placeholder="Search keyword, e.g. cache, pipeline, DMA…" autocomplete="off">
+      </div>
+      <div class="control">
+        <label for="category">MODULE</label>
+        <select id="category">
+          <option value="all">All modules</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="filter-status">STATUS</label>
+        <select id="filter-status">
+          <option value="all">All questions</option>
+          <option value="unanswered">Unanswered</option>
+          <option value="wrong">Answered incorrectly</option>
+          <option value="correct">Answered correctly</option>
+        </select>
+      </div>
+      <div class="control control--actions">
+        <label>&nbsp;</label>
+        <button id="shuffle-btn" class="btn-ghost" type="button">NEW RANDOM SET</button>
+      </div>
+    </section>
+
+    <p id="result-count" class="result-count"></p>
+
+    <section id="quiz-list" class="quiz-list" aria-live="polite"></section>
+
+    <p id="no-results" class="no-results" hidden>No questions match your search/filter. Try clearing them.</p>
+  </main>
+
+  <footer>
+    <p>Built for offline revision — progress is saved locally in this browser only. Reopen <code>index.html</code> any time to continue.</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+/* ============================================================
+   COMP ARCH MCQ — "Blueprint Schematic" theme
+   ============================================================ */
+
+:root {
+  --blue-900: #0d2438;
+  --blue-800: #123450;
+  --blue-700: #18405e;
+  --blue-600: #21537a;
+  --line: rgba(167, 209, 255, 0.22);
+  --line-strong: rgba(167, 209, 255, 0.4);
+  --ink: #dceeff;
+  --ink-dim: #93b3cf;
+  --amber: #ffc857;
+  --amber-dim: #b9913f;
+  --good: #6fdc8c;
+  --good-bg: rgba(111, 220, 140, 0.12);
+  --bad: #ff8a7a;
+  --bad-bg: rgba(255, 138, 122, 0.12);
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", "JetBrains Mono", "Fira Code", Consolas, monospace;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--blue-900);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+/* faint blueprint grid */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 88px),
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 88px),
+    repeating-linear-gradient(0deg, rgba(167,209,255,0.08) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(167,209,255,0.08) 0 1px, transparent 1px 22px);
+  opacity: 0.6;
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Title block (drawing title block, repurposed as dashboard) ---------- */
+.title-block {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 32px auto 12px;
+  padding: 24px 28px;
+  border: 1.5px solid var(--line-strong);
+  background: linear-gradient(180deg, var(--blue-800), var(--blue-700));
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.2), 0 18px 40px -20px rgba(0,0,0,0.6);
+}
+
+.title-block__main { flex: 1 1 380px; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.title-block h1 {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  letter-spacing: 0.01em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.title-block .sub {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+}
+
+.title-block__stamp {
+  flex: 0 0 220px;
+  border: 1px dashed var(--line-strong);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(13, 36, 56, 0.4);
+}
+
+.stamp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.stamp-row strong {
+  color: var(--amber);
+  font-size: 1.05rem;
+}
+
+.btn-ghost {
+  margin-top: 4px;
+  background: transparent;
+  border: 1px solid var(--amber-dim);
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-ghost:hover { background: var(--amber); color: var(--blue-900); }
+
+/* ---------- Controls ---------- */
+.controls {
+  max-width: 1100px;
+  margin: 24px auto 4px;
+  padding: 0 4px;
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1.3fr auto;
+  gap: 14px;
+}
+
+.control { display: flex; flex-direction: column; gap: 6px; }
+.control label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-dim);
+}
+.control input, .control select {
+  background: var(--blue-800);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  padding: 10px 12px;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+}
+.control input:focus, .control select:focus, button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+.control--actions { justify-content: flex-end; }
+.control--actions .btn-ghost { width: 100%; padding: 11px 10px; }
+
+.result-count {
+  max-width: 1100px;
+  margin: 14px auto 0;
+  padding: 0 4px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Quiz list ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px; }
+
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.q-card {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: var(--blue-800);
+  padding: 20px 22px 18px;
+}
+
+/* corner registration marks — the schematic "signature" element */
+.q-card::before, .q-card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.q-card::before {
+  top: -1px; left: -1px;
+  border-top: 2px solid var(--amber);
+  border-left: 2px solid var(--amber);
+}
+.q-card::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 2px solid var(--amber);
+  border-right: 2px solid var(--amber);
+}
+
+.q-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.q-addr {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--amber);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.q-card__head h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1;
+}
+
+.q-tag {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.q-options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.q-option {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.q-option:hover { border-color: var(--line-strong); background: rgba(255,255,255,0.05); }
+
+.q-option__letter {
+  font-family: var(--mono);
+  color: var(--amber-dim);
+  font-size: 0.82rem;
+}
+
+.q-option[disabled] { cursor: default; }
+
+.q-option.is-correct {
+  background: var(--good-bg);
+  border-color: var(--good);
+  color: var(--good);
+}
+.q-option.is-correct .q-option__letter { color: var(--good); }
+
+.q-option.is-wrong {
+  background: var(--bad-bg);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+.q-option.is-wrong .q-option__letter { color: var(--bad); }
+
+.q-option.is-dim { opacity: 0.55; }
+
+.q-feedback {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  min-height: 1.1em;
+}
+.q-feedback.good { color: var(--good); }
+.q-feedback.bad { color: var(--bad); }
+
+.no-results, .result-count { }
+.no-results {
+  text-align: center;
+  color: var(--ink-dim);
+  font-family: var(--mono);
+  margin-top: 40px;
+}
+
+footer {
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+  padding: 10px 20px 50px;
+}
+footer code {
+  font-family: var(--mono);
+  background: var(--blue-800);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .control--actions { grid-column: span 2; }
+  .title-block { flex-direction: column; }
+  .title-block__stamp { flex: 1 1 auto; }
+}
